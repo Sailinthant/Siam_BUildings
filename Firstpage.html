@@ -15,7 +15,7 @@
       .dot.inactive-dot { background-color: #d1d5db; }
     </style>
   </head>
-  <body>
+  <body class="overflow-x-hidden">
 
     <!-- ===================== NAVBAR ===================== -->
     <nav class="flex justify-between items-center p-4 bg-red-500 text-xl text-white">
@@ -64,7 +64,7 @@
     <div id="carousel-container">
 
       <!-- ===== Page 1 (Cards 1-5) ===== -->
-      <div class="card-page active grid grid-cols-5 gap-4" data-page="1">
+      <div class="card-page active grid md:grid-cols-5 grid-cols-1 gap-4" data-page="1">
 
         <!-- Card 1 -->
         <div class="bg-white p-6 border border-gray-200 rounded-xl shadow-sm">
@@ -109,7 +109,7 @@
       </div>
 
       <!-- ===== Page 2 (Cards 6-10) ===== -->
-      <div class="card-page grid grid-cols-5 gap-4" data-page="2">
+      <div class="card-page grid md:grid-cols-5 grid-cols-1 gap-4" data-page="2">
 
         <!-- Card 6 -->
         <div class="bg-white p-6 border border-gray-200 rounded-xl shadow-sm">
@@ -154,7 +154,7 @@
       </div>
 
       <!-- ===== Page 3 (Cards 11-15) ===== -->
-      <div class="card-page grid grid-cols-5 gap-4" data-page="3">
+      <div class="card-page grid md:grid-cols-5 grid-cols-1 gap-4" data-page="3">
 
         <!-- Card 11 -->
         <div class="bg-white p-6 border border-gray-200 rounded-xl shadow-sm">
@@ -199,7 +199,7 @@
       </div>
 
       <!-- ===== Page 4 (Cards 16-20) ===== -->
-      <div class="card-page grid grid-cols-5 gap-4" data-page="4">
+      <div class="card-page grid md:grid-cols-5 grid-cols-1 gap-4" data-page="4">
 
         <!-- Card 16 -->
         <div class="bg-white p-6 border border-gray-200 rounded-xl shadow-sm">
@@ -244,7 +244,7 @@
       </div>
 
       <!-- ===== Page 5 (Cards 21-23) ===== -->
-      <div class="card-page grid grid-cols-5 gap-4" data-page="5">
+      <div class="card-page grid md:grid-cols-5 grid-cols-1 gap-4" data-page="5">
 
         <!-- Card 21 -->
         <div class="bg-white p-6 border border-gray-200 rounded-xl shadow-sm">
@@ -325,7 +325,7 @@
 </script>
 
         <!-- <================================== MAP ================================> -->
-    <div class="h-screen ">
+    <div class="h-[80vh] ">
       <h1 class="font-bold text-2xl flex justify-center text-center items-center">Our Locations</h1>
       <div id="map"  style="width: 100%; height: 400px;" class="grid  gap-4 p-8 md:grid-cols-2">
         <div>
@@ -338,6 +338,29 @@
 
       </div>
     </div>
+
+    <!-- Footer  -->
+    <footer class="bg-black text-white md:h-[40vh] h-fit ">
+       <div class="grid grid-cols-1 md:grid-cols-3 md:divide-x-4 divide-y-4 ">
+         <div class=" m-4 p-5">
+            <h1 class="p-5 text-2xl font-bold ">About</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis asperiores iste porro, ad quo sint, cupiditate vero perspiciatis expedita ex recusandae in aspernatur eaque? Deleniti, ullam. Numquam culpa similique aspernatur?</p>
+         </div>
+         <div class=" m-4 p-5">
+            <h1 class="p-5 text-2xl font-bold ">Contact Us</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis asperiores iste porro, ad quo sint, cupiditate vero perspiciatis expedita ex recusandae in aspernatur eaque? Deleniti, ullam. Numquam culpa similique aspernatur?</p>
+         </div>
+         <div class=" m-4 p-5">
+            <h1 class="p-5 text-2xl font-bold ">Social Media</h1>
+            <ul>
+              <li><a href="#" class="text-blue-500 hover:text-blue-700">Facebook</a></li>
+              <li><a href="#" class="text-blue-500 hover:text-blue-700">Twitter</a></li>
+              <li><a href="#" class="text-blue-500 hover:text-blue-700">Instagram</a></li>  
+              <li><a href="#" class="text-blue-500 hover:text-blue-700">Line</a></li>  
+            </ul>
+         </div>
+       </div>
+    </footer>
 
 
 

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>School Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-5">
+
+  <!-- Card -->
+  <div class="bg-white rounded-2xl shadow-lg w-full max-w-md p-8">
+
+    <!-- School Header -->
+    <div class="text-center mb-6">
+      <div class="text-5xl mb-2">🏫</div>
+      <h1 class="text-xl font-bold text-blue-900">Brightfield Academy</h1>
+      <p class="text-sm text-gray-400">Student Portal — 2025/2026</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex border-b border-gray-200 mb-6">
+      <button onclick="showTab('login')"  id="tab-login"  class="flex-1 py-2 text-sm font-semibold text-blue-800 border-b-2 border-blue-800">🎓 Login</button>
+      <button onclick="showTab('signup')" id="tab-signup" class="flex-1 py-2 text-sm font-semibold text-gray-400 border-b-2 border-transparent">📝 Sign Up</button>
+      <button onclick="showTab('guest')"  id="tab-guest"  class="flex-1 py-2 text-sm font-semibold text-gray-400 border-b-2 border-transparent">👁 Guest</button>
+    </div>
+
+    <!-- ── LOGIN PANEL ── -->
+    <div id="panel-login">
+      <h2 class="text-lg font-bold text-blue-900 mb-1">Student Login</h2>
+      <p class="text-sm text-gray-400 mb-4">Sign in with your Student ID or school email</p>
+
+      <div class="mb-4">
+        <label class="block text-sm font-semibold text-gray-600 mb-1">Student ID</label>
+        <input id="login-id" type="text" placeholder="e.g. STU-2024-00123"
+          class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-600"/>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-sm font-semibold text-gray-600 mb-1">Password</label>
+        <input id="login-pass" type="password" placeholder="Your password"
+          class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-600"/>
+      </div>
+
+      <button onclick="handleLogin()"
+        class="w-full bg-blue-800 hover:bg-blue-900 text-white font-semibold py-2 rounded-lg text-sm mt-1">
+        Sign In →
+      </button>
+
+      <div class="flex items-center gap-2 my-4">
+        <div class="flex-1 h-px bg-gray-200"></div>
+        <span class="text-xs text-gray-400">or use email</span>
+        <div class="flex-1 h-px bg-gray-200"></div>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-sm font-semibold text-gray-600 mb-1">School Email</label>
+        <input id="login-email" type="email" placeholder="student@brightfield.edu"
+          class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-600"/>
+      </div>
+
+      <button onclick="handleEmailLogin()"
+        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg text-sm">
+        Sign In with Email →
+      </button>
+
+      <p class="text-center text-xs text-gray-400 mt-4">
+        No account? <a onclick="showTab('signup')" class="text-blue-600 cursor-pointer font-semibold">Register</a>
+        &nbsp;|&nbsp;
+        <a onclick="showTab('guest')" class="text-blue-600 cursor-pointer font-semibold">Guest Access</a>
+      </p>
+    </div>
+
+    <!-- ── SIGN UP PANEL ── -->
+    <div id="panel-signup" class="hidden">
+      <h2 class="text-lg font-bold text-blue-900 mb-1">Student Registration</h2>
+      <p class="text-sm text-gray-400 mb-4">Create your portal account</p>
+
+      <div class="flex gap-3 mb-4">
+        <div class="flex-1">
+          <label class="block text-sm font-semibold text-gray-600 mb-1">First Name</label>
+          <input id="signup-fname" type="text" placeholder="John"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-600"/>
+        </div>
+        <div class="flex-1">
+          <label class="block text-sm font-semibold text-gray-600 mb-1">Last Name</label>
+          <input id="signup-lname" type="text" placeholder="Doe"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-600"/>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-sm font-semibold text-gray-600 mb-1">Student ID</label>
+        <input id="signup-id" type="text" placeholder="e.g. STU-2024-00123"
+          class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-600"/>
+      </div>
+
+      <div class="flex gap-3 mb-4">
+        <div class="flex-1">
+          <label class="block text-sm font-semibold text-gray-600 mb-1">Grade</label>
+          <select id="signup-grade"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-600">
+            <option value="">Select</option>
+            <option>Grade 7</option>
+            <option>Grade 8</option>
+            <option>Grade 9</option>
+            <option>Grade 10</option>
+            <option>Grade 11</option>
+            <option>Grade 12</option>
+          </select>
+        </div>
+        <div class="flex-1">
+          <label class="block text-sm font-semibold text-gray-600 mb-1">Section</label>
+          <input id="signup-section" type="text" placeholder="e.g. 10-A"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-600"/>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-sm font-semibold text-gray-600 mb-1">School Email</label>
+        <input id="signup-email" type="email" placeholder="student@brightfield.edu"
+          class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-600"/>
+      </div>
+
+      <div class="flex gap-3 mb-4">
+        <div class="flex-1">
+          <label class="block text-sm font-semibold text-gray-600 mb-1">Password</label>
+          <input id="signup-pass" type="password" placeholder="Min 6 chars"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-600"/>
+        </div>
+        <div class="flex-1">
+          <label class="block text-sm font-semibold text-gray-600 mb-1">Confirm</label>
+          <input id="signup-confirm" type="password" placeholder="Repeat"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-600"/>
+        </div>
+      </div>
+
+      <button onclick="handleSignup()"
+        class="w-full bg-blue-800 hover:bg-blue-900 text-white font-semibold py-2 rounded-lg text-sm">
+        Create Account →
+      </button>
+
+      <p class="text-center text-xs text-gray-400 mt-4">
+        Already registered? <a onclick="showTab('login')" class="text-blue-600 cursor-pointer font-semibold">Login here</a>
+      </p>
+    </div>
+
+    <!-- ── GUEST PANEL ── -->
+    <div id="panel-guest" class="hidden">
+      <h2 class="text-lg font-bold text-green-800 mb-1">Guest Access</h2>
+      <p class="text-sm text-gray-400 mb-4">Browse public school content without an account</p>
+
+      <div class="bg-green-50 border border-green-200 rounded-lg p-3 mb-4 text-sm text-gray-600">
+        As a guest you can view <strong>announcements</strong>, the <strong>calendar</strong>, and <strong>school news</strong>.
+        Grades and learning materials require a student login.
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-sm font-semibold text-gray-600 mb-1">Your Name <span class="text-gray-400 font-normal">(optional)</span></label>
+        <input id="guest-name" type="text" placeholder="e.g. Parent, Visitor"
+          class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-green-600"/>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-sm font-semibold text-gray-600 mb-1">Purpose <span class="text-gray-400 font-normal">(optional)</span></label>
+        <select id="guest-purpose"
+          class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-green-600">
+          <option value="">Select purpose</option>
+          <option>Parent / Guardian</option>
+          <option>Prospective Student</option>
+          <option>School Partner</option>
+          <option>General Visitor</option>
+        </select>
+      </div>
+
+      <button onclick="handleGuest()"
+        class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-2 rounded-lg text-sm">
+        Continue as Guest →
+      </button>
+
+      <p class="text-center text-xs text-gray-400 mt-4">
+        Have an account? <a onclick="showTab('login')" class="text-blue-600 cursor-pointer font-semibold">Login here</a>
+        &nbsp;|&nbsp;
+        <a onclick="showTab('signup')" class="text-blue-600 cursor-pointer font-semibold">Register</a>
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ── Alert Box ── -->
+  <div id="alert-box" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center hidden z-50">
+    <div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-sm text-center">
+      <div id="alert-icon" class="text-5xl mb-3">✅</div>
+      <h3 id="alert-title" class="text-lg font-bold text-gray-800 mb-2">Success!</h3>
+      <p id="alert-msg" class="text-sm text-gray-500 mb-6">Welcome!</p>
+      <button onclick="closeAlert()"
+        class="bg-blue-800 hover:bg-blue-900 text-white font-semibold px-8 py-2 rounded-lg text-sm">
+        OK
+      </button>
+    </div>
+  </div>
+
+  <script>
+
+    // ── Show Tab ──
+    function showTab(tab) {
+      // Hide all panels
+      document.getElementById('panel-login').classList.add('hidden');
+      document.getElementById('panel-signup').classList.add('hidden');
+      document.getElementById('panel-guest').classList.add('hidden');
+
+      // Reset all tab styles
+      document.getElementById('tab-login').className  = 'flex-1 py-2 text-sm font-semibold text-gray-400 border-b-2 border-transparent';
+      document.getElementById('tab-signup').className = 'flex-1 py-2 text-sm font-semibold text-gray-400 border-b-2 border-transparent';
+      document.getElementById('tab-guest').className  = 'flex-1 py-2 text-sm font-semibold text-gray-400 border-b-2 border-transparent';
+
+      // Show selected panel and style its tab
+      if (tab === 'login') {
+        document.getElementById('panel-login').classList.remove('hidden');
+        document.getElementById('tab-login').className = 'flex-1 py-2 text-sm font-semibold text-blue-800 border-b-2 border-blue-800';
+      }
+      if (tab === 'signup') {
+        document.getElementById('panel-signup').classList.remove('hidden');
+        document.getElementById('tab-signup').className = 'flex-1 py-2 text-sm font-semibold text-blue-800 border-b-2 border-blue-800';
+      }
+      if (tab === 'guest') {
+        document.getElementById('panel-guest').classList.remove('hidden');
+        document.getElementById('tab-guest').className = 'flex-1 py-2 text-sm font-semibold text-green-700 border-b-2 border-green-700';
+      }
+    }
+
+    // ── Show Alert ──
+    function showAlert(icon, title, msg) {
+      document.getElementById('alert-icon').innerText  = icon;
+      document.getElementById('alert-title').innerText = title;
+      document.getElementById('alert-msg').innerText   = msg;
+      document.getElementById('alert-box').classList.remove('hidden');
+    }
+
+    // ── Close Alert ──
+    function closeAlert() {
+      document.getElementById('alert-box').classList.add('hidden');
+    }
+
+    // ── Login with Student ID ──
+    function handleLogin() {
+      var id   = document.getElementById('login-id').value;
+      var pass = document.getElementById('login-pass').value;
+
+      if (id === '') {
+        showAlert('⚠️', 'Missing Student ID', 'Please enter your Student ID.');
+        return;
+      }
+      if (pass === '') {
+        showAlert('⚠️', 'Missing Password', 'Please enter your password.');
+        return;
+      }
+
+      showAlert('✅', 'Login Successful!', 'Welcome back! Student ID: ' + id);
+    }
+
+    // ── Login with Email ──
+    function handleEmailLogin() {
+      var email = document.getElementById('login-email').value;
+
+      if (email === '') {
+        showAlert('⚠️', 'Missing Email', 'Please enter your school email.');
+        return;
+      }
+
+      showAlert('✅', 'Login Successful!', 'Welcome back! Signed in as: ' + email);
+    }
+
+    // ── Sign Up ──
+    function handleSignup() {
+      var fname   = document.getElementById('signup-fname').value;
+      var lname   = document.getElementById('signup-lname').value;
+      var id      = document.getElementById('signup-id').value;
+      var grade   = document.getElementById('signup-grade').value;
+      var section = document.getElementById('signup-section').value;
+      var email   = document.getElementById('signup-email').value;
+      var pass    = document.getElementById('signup-pass').value;
+      var confirm = document.getElementById('signup-confirm').value;
+
+      if (fname === '') { showAlert('⚠️', 'Missing Field', 'Please enter your first name.'); return; }
+      if (lname === '') { showAlert('⚠️', 'Missing Field', 'Please enter your last name.'); return; }
+      if (id === '')    { showAlert('⚠️', 'Missing Field', 'Please enter your Student ID.'); return; }
+      if (grade === '') { showAlert('⚠️', 'Missing Field', 'Please select your grade.'); return; }
+      if (section === '') { showAlert('⚠️', 'Missing Field', 'Please enter your section.'); return; }
+      if (email === '') { showAlert('⚠️', 'Missing Field', 'Please enter your school email.'); return; }
+      if (pass.length < 6) { showAlert('⚠️', 'Weak Password', 'Password must be at least 6 characters.'); return; }
+      if (pass !== confirm) { showAlert('⚠️', 'Password Mismatch', 'Passwords do not match.'); return; }
+
+      showAlert('🎓', 'Account Created!', 'Welcome, ' + fname + ' ' + lname + '!\nStudent ID: ' + id + '\n' + grade + ' — Section ' + section);
+    }
+
+    // ── Guest ──
+    function handleGuest() {
+      var name    = document.getElementById('guest-name').value;
+      var purpose = document.getElementById('guest-purpose').value;
+
+      if (name === '') { name = 'Visitor'; }
+      if (purpose === '') { purpose = 'General Visitor'; }
+
+      showAlert('👁️', 'Guest Access Granted', 'Welcome, ' + name + '!\nVisiting as: ' + purpose);
+    }
+
+  </script>
+</body>
+</html>
